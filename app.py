@@ -25,18 +25,17 @@ def create_app():
 
     with app.app_context():
         db.create_all()
-        # ساخت ادمین اولیه اگه وجود نداشت
         if not Admin.query.first():
             admin = Admin(username=app.config["ADMIN_USERNAME"])
             admin.set_password(app.config["ADMIN_PASSWORD"])
             db.session.add(admin)
             db.session.commit()
-            print(f"✅ ادمین اولیه ساخته شد: {app.config['ADMIN_USERNAME']}")
 
     return app
 
 
+app = create_app()
+
 if __name__ == "__main__":
-    app = create_app()
     port = int(os.getenv("PORT", "5000"))
     app.run(host="0.0.0.0", port=port, debug=False)
