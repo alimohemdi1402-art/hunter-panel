@@ -12,6 +12,13 @@ def create_app():
     app = Flask(__name__)
     app.config.from_object(Config)
 
+    # تبدیل postgresql:// به postgresql+psycopg2://
+    db_url = app.config.get("SQLALCHEMY_DATABASE_URI", "")
+    if db_url.startswith("postgresql://"):
+        app.config["SQLALCHEMY_DATABASE_URI"] = db_url.replace(
+            "postgresql://", "postgresql+psycopg2://", 1
+        )
+
     db.init_app(app)
     login_manager.init_app(app)
 
