@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}افزودن پنل VPN{% endblock %}
+{% block content %}
+<h3 class="mb-4">➕ افزودن پنل VPN</h3>
+
+<div class="card">
+    <div class="card-body">
+        <form method="post">
+            <div class="mb-3">
+                <label class="form-label">نام پنل</label>
+                <input type="text" name="name" class="form-control" required placeholder="مثلاً پنل اصلی">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">نوع پنل</label>
+                <select name="provider_type" class="form-select" required>
+                    <option value="mock">تست (mock)</option>
+                    <option value="threexui">3x-ui</option>
+                    <option value="wireguard" disabled>WireGuard (به‌زودی)</option>
+                </select>
+                <small class="text-muted">برای 3x-ui، آدرس و API Token لازمه.</small>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">آدرس پنل (URL)</label>
+                <input type="url" name="url" class="form-control" required placeholder="https://panel.example.com:2053">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">نام کاربری (اختیاری)</label>
+                <input type="text" name="username" class="form-control">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">رمز عبور (اختیاری)</label>
+                <input type="password" name="password" class="form-control">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">API Token (برای 3x-ui لازمه)</label>
+                <input type="text" name="api_token" class="form-control">
+            </div>
+            <div class="form-check mb-3">
+                <input type="checkbox" name="is_active" class="form-check-input" checked>
+                <label class="form-check-label">فعال</label>
+            </div>
+            <button type="submit" class="btn btn-primary">ذخیره</button>
+            <a href="{{ url_for('admin.panels_list') }}" class="btn btn-secondary">انصراف</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}ویرایش پنل VPN{% endblock %}
+{% block content %}
+<h3 class="mb-4">✏️ ویرایش پنل: {{ panel.name }}</h3>
+
+<div class="card">
+    <div class="card-body">
+        <form method="post">
+            <div class="mb-3">
+                <label class="form-label">نام پنل</label>
+                <input type="text" name="name" class="form-control" required value="{{ panel.name }}">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">نوع پنل</label>
+                <select name="provider_type" class="form-select" required>
+                    <option value="mock" {% if panel.provider_type == 'mock' %}selected{% endif %}>تست (mock)</option>
+                    <option value="threexui" {% if panel.provider_type == 'threexui' %}selected{% endif %}>3x-ui</option>
+                    <option value="wireguard" disabled>WireGuard (به‌زودی)</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">آدرس پنل (URL)</label>
+                <input type="url" name="url" class="form-control" required value="{{ panel.url }}">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">نام کاربری (اختیاری)</label>
+                <input type="text" name="username" class="form-control" value="{{ panel.username or '' }}">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">رمز عبور (اختیاری)</label>
+                <input type="password" name="password" class="form-control" value="{{ panel.password or '' }}">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">API Token (برای 3x-ui لازمه)</label>
+                <input type="text" name="api_token" class="form-control" value="{{ panel.api_token or '' }}">
+            </div>
+            <div class="form-check mb-3">
+                <input type="checkbox" name="is_active" class="form-check-input" {% if panel.is_active %}checked{% endif %}>
+                <label class="form-check-label">فعال</label>
+            </div>
+            <button type="submit" class="btn btn-primary">ذخیره تغییرات</button>
+            <a href="{{ url_for('admin.panels_list') }}" class="btn btn-secondary">انصراف</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}مشتری‌ها{% endblock %}
+{% block content %}
+<h3 class="mb-4">👥 مشتری‌ها</h3>
+
+{% if clients %}
+<table class="table table-striped bg-white">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>ایمیل / شناسه</th>
+            <th>حجم (گیگ)</th>
+            <th>روز</th>
+            <th>انقضا</th>
+            <th>وضعیت</th>
+            <th>لینک کانفیگ</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for c in clients %}
+        <tr>
+            <td>{{ c.id }}</td>
+            <td>{{ c.email }}</td>
+            <td>{{ c.traffic_gb }}</td>
+            <td>{{ c.days }}</td>
+            <td>{{ c.expires_at.strftime('%Y-%m-%d') if c.expires_at else '-' }}</td>
+            <td>
+                {% if c.status == 'active' %}
+                    <span class="badge bg-success">فعال</span>
+                {% elif c.status == 'expired' %}
+                    <span class="badge bg-warning">منقضی</span>
+                {% else %}
+                    <span class="badge bg-secondary">{{ c.status }}</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if c.config_link %}
+                    <code class="small">{{ c.config_link[:40] }}...</code>
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="alert alert-info">هنوز مشتری‌ای ثبت نشده.</div>
+{% endif %}
+{% endblock %}

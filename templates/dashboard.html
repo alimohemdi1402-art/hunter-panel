@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}داشبورد{% endblock %}
+{% block content %}
+<h3 class="mb-4">📊 داشبورد</h3>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card stat-card">
+            <div class="num">{{ stats.panels }}</div>
+            <div class="label">پنل‌های VPN ({{ stats.active_panels }} فعال)</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card">
+            <div class="num">{{ stats.bots }}</div>
+            <div class="label">ربات‌های ثبت‌شده</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card">
+            <div class="num">{{ stats.clients }}</div>
+            <div class="label">مشتری‌ها ({{ stats.active_clients }} فعال)</div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a href="{{ url_for('admin.panel_new') }}" class="btn btn-primary">➕ افزودن پنل VPN</a>
+    <a href="{{ url_for('admin.bot_new') }}" class="btn btn-success">➕ افزودن ربات</a>
+</div>
+{% endblock %}

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اشتراک من | HUNTER</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #0a0612; color: #e8e0f5; font-family: Tahoma, sans-serif; min-height: 100vh; padding: 16px; padding-bottom: 90px; }
+        .header { display: flex; justify-content: space-between; align-items: center; padding: 16px; background: #150b24; border-radius: 20px; border: 1px solid #2d1a4a; margin-bottom: 16px; }
+        .header-title { font-weight: bold; font-size: 18px; color: #fff; }
+        .header-sub { font-size: 12px; color: #a78bfa; }
+        .icon-btn { width: 42px; height: 42px; background: #1f1235; border: 1px solid #3d2866; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; color: #c4b5fd; }
+        .alert { background: #2a1420; border: 1px solid #7a2a4a; color: #fda4af; padding: 12px 16px; border-radius: 14px; text-align: center; font-size: 14px; margin-bottom: 16px; }
+        .card { background: #120a20; border: 1px solid #2a1a45; border-radius: 20px; padding: 20px; margin-bottom: 16px; }
+        .card-title { font-size: 20px; font-weight: bold; color: #fff; margin-bottom: 4px; }
+        .card-sub { font-size: 12px; color: #a78bfa; margin-bottom: 16px; }
+        .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+        .badge { padding: 4px 10px; border-radius: 12px; font-size: 11px; background: #1f1235; color: #a78bfa; border: 1px solid #3d2866; }
+        .badge.green { background: #0d2818; color: #4ade80; border-color: #166534; }
+        .big-email { font-size: 26px; font-weight: bold; color: #fff; text-align: center; margin: 16px 0; direction: ltr; word-break: break-all; }
+        .btn-row { display: flex; gap: 8px; margin-bottom: 16px; }
+        .btn { flex: 1; padding: 12px; border-radius: 14px; background: #1f1235; border: 1px solid #3d2866; color: #e8e0f5; font-size: 13px; cursor: pointer; text-align: center; }
+        .btn:hover { background: #2d1a4a; }
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+        .stat { background: #170e2a; border: 1px solid #2a1a45; border-radius: 16px; padding: 14px; }
+        .stat-label { font-size: 12px; color: #a78bfa; margin-bottom: 4px; }
+        .stat-value { font-size: 20px; font-weight: bold; color: #fff; }
+        .stat-value.purple { color: #c084fc; }
+        .stat-value.green { color: #4ade80; }
+        .stat-value.yellow { color: #facc15; }
+        .progress-bar { height: 10px; background: #1f1235; border-radius: 5px; overflow: hidden; margin: 8px 0; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #a855f7, #ec4899); border-radius: 5px; }
+        .config-item { background: #170e2a; border: 1px solid #2a1a45; border-radius: 14px; padding: 14px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+        .config-name { color: #fff; font-size: 14px; direction: ltr; word-break: break-all; flex: 1; }
+        .copy-btn { padding: 8px 14px; border-radius: 10px; background: #a855f7; color: #fff; border: none; font-size: 12px; cursor: pointer; margin-right: 8px; }
+        .app-card { display: flex; justify-content: space-between; align-items: center; background: #170e2a; border: 1px solid #2a1a45; border-radius: 14px; padding: 14px; margin-bottom: 8px; }
+        .app-icon { font-size: 24px; margin-left: 12px; }
+        .app-name { color: #fff; font-size: 14px; flex: 1; }
+        .app-btn { padding: 8px 14px; border-radius: 10px; background: #a855f7; color: #fff; border: none; font-size: 12px; cursor: pointer; text-decoration: none; }
+        .bottom-nav { position: fixed; bottom: 16px; left: 16px; right: 16px; background: #150b24; border: 1px solid #2d1a4a; border-radius: 24px; padding: 12px; display: flex; justify-content: space-around; }
+        .nav-item { flex: 1; text-align: center; padding: 8px; color: #a78bfa; font-size: 12px; cursor: pointer; border-radius: 16px; }
+        .nav-item.active { background: #1f1235; color: #fff; border: 1px solid #a855f7; }
+        .nav-icon { font-size: 18px; display: block; margin-bottom: 4px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-right">
+            <div class="header-title">Filtershekan</div>
+            <div class="header-sub">HUNTER VPN</div>
+        </div>
+        <div class="icon-btn" id="themeBtn">🌙</div>
+    </div>
+
+    {% if remaining_days == 0 %}
+    <div class="alert">⏰ زمان اشتراک رو به پایان است</div>
+    {% endif %}
+
+    <!-- تب ۱: اطلاعات حساب -->
+    <div id="tab-account" class="tab-content">
+        <div class="card">
+            <div class="badges">
+                {% if client.status == 'active' %}
+                <span class="badge green">● فعال</span>
+                {% else %}
+                <span class="badge">غیرفعال</span>
+                {% endif %}
+                <span class="badge">1 کانفیگ</span>
+                <span class="badge">نامحدود</span>
+            </div>
+            <div class="big-email">{{ client.email }}</div>
+            <div class="btn-row">
+                <button class="btn" onclick="copyLink()">📋 کپی لینک اشتراک</button>
+                <button class="btn" onclick="showQR()">📷 QR اشتراک</button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat">
+                    <div class="stat-label">⏳ زمان باقی‌مانده</div>
+                    <div class="stat-value yellow">{{ remaining_days }} روز</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">📊 حجم کل</div>
+                    <div class="stat-value purple">{{ total_gb }} گیگ</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">📈 مصرف</div>
+                    <div class="stat-value">{{ used_gb }} گیگ</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">💚 حجم باقی‌مانده</div>
+                    <div class="stat-value green">{{ remaining_gb }} گیگ</div>
+                </div>
+            </div>
+
+            <div class="stat-label">درصد مصرف</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: {% if total_gb > 0 %}{{ (used_gb / total_gb * 100)|round(1) }}{% else %}0{% endif %}%"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- تب ۲: کانفیگ‌ها -->
+    <div id="tab-configs" class="tab-content hidden">
+        <div class="card">
+            <div class="card-title">کانفیگ‌ها</div>
+            <div class="card-sub">لینک اشتراک و کانفیگ‌های کاربر</div>
+
+            <div class="config-item">
+                <div class="config-name">{{ client.config_link or '-' }}</div>
+                <button class="copy-btn" onclick="copyText('{{ client.config_link }}')">📋 کپی</button>
+            </div>
+
+            <div class="config-item">
+                <div class="config-name">{{ client.email }} | {{ total_gb }} GB</div>
+                <button class="copy-btn" onclick="copyText('{{ client.config_link }}')">📋 کپی</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- تب ۳: اپلیکیشن‌ها -->
+    <div id="tab-apps" class="tab-content hidden">
+        <div class="card">
+            <div class="card-title">اپلیکیشن‌ها</div>
+            <div class="card-sub">لیست اپلیکیشن‌ها بر اساس سیستم‌عامل</div>
+
+            <div class="app-card" id="app-android">
+                <span class="app-icon">🤖</span>
+                <span class="app-name">Android</span>
+                <a class="app-btn" href="https://play.google.com/store/apps/details?id=com.v2ray.ang" target="_blank">مشاهده</a>
+            </div>
+            <div class="app-card" id="app-ios">
+                <span class="app-icon">🍎</span>
+                <span class="app-name">iOS</span>
+                <a class="app-btn" href="https://apps.apple.com/app/v2box-v2ray-client/id6446814690" target="_blank">مشاهده</a>
+            </div>
+            <div class="app-card" id="app-windows">
+                <span class="app-icon">🪟</span>
+                <span class="app-name">Windows</span>
+                <a class="app-btn" href="https://github.com/2dust/v2rayN/releases" target="_blank">مشاهده</a>
+            </div>
+            <div class="app-card" id="app-linux">
+                <span class="app-icon">🐧</span>
+                <span class="app-name">Linux</span>
+                <a class="app-btn" href="https://github.com/2dust/v2rayN/releases" target="_blank">مشاهده</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- نوار پایین -->
+    <div class="bottom-nav">
+        <div class="nav-item" onclick="switchTab('account')">
+            <span class="nav-icon">👤</span>اطلاعات
+        </div>
+        <div class="nav-item" onclick="switchTab('configs')">
+            <span class="nav-icon">🔗</span>کانفیگ‌ها
+        </div>
+        <div class="nav-item active" onclick="switchTab('apps')">
+            <span class="nav-icon">📱</span>اپلیکیشن‌ها
+        </div>
+    </div>
+    <script>
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            document.getElementById('tab-' + tab).classList.remove('hidden');
+            event.target.closest('.nav-item').classList.add('active');
+        }
+
+        function copyText(text) {
+            if (!text || text === 'None' || text === '-') {
+                alert('لینک کانفیگ موجود نیست.');
+                return;
+            }
+            navigator.clipboard.writeText(text).then(() => {
+                alert('✅ کپی شد!');
+            }).catch(() => {
+                alert('خطا در کپی.');
+            });
+        }
+
+        function copyLink() {
+            copyText('{{ client.config_link or "" }}');
+        }
+
+        function showQR() {
+            alert('QR Code به‌زودی اضافه می‌شه.');
+        }
+
+        // تشخیص خودکار دستگاه
+        (function() {
+            const ua = navigator.userAgent;
+            let detected = 'android';
+            if (/iPad|iPhone|iPod/.test(ua)) detected = 'ios';
+            else if (/Android/.test(ua)) detected = 'android';
+            else if (/Windows/.test(ua)) detected = 'windows';
+            else if (/Linux/.test(ua)) detected = 'linux';
+
+            document.querySelectorAll('.app-card').forEach(el => {
+                el.style.borderColor = '#2a1a45';
+                el.style.background = '#170e2a';
+            });
+            const target = document.getElementById('app-' + detected);
+            if (target) {
+                target.style.borderColor = '#a855f7';
+                target.style.background = '#1f1235';
+            }
+
+            switchTab('apps');
+        })();
+
+        document.getElementById('themeBtn').addEventListener('click', function() {
+            alert('تم روشن به‌زودی اضافه می‌شه.');
+        });
+    </script>
+</body>
+</html>
